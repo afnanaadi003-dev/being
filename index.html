@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>being. — Star Profiles, Thoughts & Daily Life Vlogs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            editorial: {
+              bg: '#FAF8F5',
+              card: '#FFFFFF',
+              border: '#EAE5DC',
+              darkBg: '#0E0F0F',
+              darkCard: '#161818',
+              darkBorder: '#262929',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Custom editorial scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.3);
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Heart pop animation */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.35); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .animate-heart {
+      animation: heartPop 0.35s ease-out;
+    }
+
+    /* Glossy Star Photo ID Card sheen */
+    .id-card-sheen {
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.04) 35%,
+        rgba(255, 255, 255, 0) 60%,
+        rgba(16, 185, 129, 0.08) 100%
+      );
+    }
+
+    /* Smooth modal fade & lift */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.22s ease-out forwards;
+    }
+
+    /* Ken Burns gentle zoom for vlog storyboard */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.06) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 14s ease-in-out infinite;
+    }
+    .paused-animation {
+      animation-play-state: paused !important;
+    }
+
+    /* Subtle pulse for live/vlog dot */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-editorial-bg text-stone-900 dark:bg-editorial-darkBg dark:text-stone-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-200 selection:text-emerald-950 dark:selection:bg-emerald-800 dark:selection:text-emerald-100">
+
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#FAF8F5]/85 dark:bg-[#0E0F0F]/85 border-b border-editorial-border dark:border-editorial-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-6">
+        <button onclick="switchMainView('feed')" class="flex items-baseline gap-0.5 group focus:outline-none">
+          <span class="font-serif italic text-3xl font-bold tracking-tight text-stone-900 dark:text-white">being<span class="text-emerald-600 dark:text-emerald-400 not-italic">.</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400 font-medium">journal</span>
+        </button>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1" id="desktopNav">
+          <button data-nav="feed" onclick="switchMainView('feed')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors bg-stone-900 text-white dark:bg-white dark:text-stone-900">
+            Feed
+          </button>
+          <button data-nav="stars" onclick="switchMainView('stars')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800">
+            Stars Directory
+          </button>
+          <button data-nav="vlogs" onclick="switchMainView('vlogs')" class="nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800">
+            Daily Vlogs
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Share Update CTA -->
+        <button onclick="openComposerModal()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-medium shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          <span class="hidden sm:inline">Share Update</span>
+          <span class="sm:hidden">Post</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle theme" class="p-2 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <!-- Active Profile Switcher -->
+        <div class="relative">
+          <button onclick="toggleProfileMenu()" id="profileMenuTrigger" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard hover:border-stone-400 dark:hover:border-stone-600 transition-colors">
+            <img id="activeUserAvatar" src="" alt="Active profile" class="w-7 h-7 rounded-full object-cover ring-2 ring-emerald-500/30" />
+            <span id="activeUserNameShort" class="hidden sm:inline text-xs font-medium max-w-[90px] truncate">Loading</span>
+            <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="profileMenuDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-xl py-2 z-50">
+            <div class="px-4 py-2 border-b border-editorial-border dark:border-editorial-darkBorder">
+              <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Active Star Photo ID</p>
+              <p id="menuActiveName" class="text-sm font-semibold mt-0.5 truncate"></p>
+              <p id="menuActiveId" class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400"></p>
+            </div>
+            <div class="py-1">
+              <button onclick="openMyProfile()" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2">
+                <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"/></svg>
+                View My Photo ID Card
+              </button>
+              <button onclick="openCreateStarModal()" class="w-full text-left px-4 py-2 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
+                Create / Edit Custom Star ID
+              </button>
+            </div>
+            <div class="border-t border-editorial-border dark:border-editorial-darkBorder pt-1">
+              <p class="px-4 py-1 text-[10px] uppercase tracking-wider text-stone-400">Switch Persona</p>
+              <div id="switchPersonaList" class="max-h-48 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="flex md:hidden items-center justify-around border-t border-editorial-border dark:border-editorial-darkBorder py-1.5 px-2 bg-[#FAF8F5] dark:bg-[#0E0F0F]">
+      <button data-nav="feed" onclick="switchMainView('feed')" class="nav-btn-mobile flex-1 py-1.5 rounded-full text-xs font-medium text-center bg-stone-900 text-white dark:bg-white dark:text-stone-900">Feed</button>
+      <button data-nav="stars" onclick="switchMainView('stars')" class="nav-btn-mobile flex-1 py-1.5 rounded-full text-xs font-medium text-center text-stone-600 dark:text-stone-300">Stars</button>
+      <button data-nav="vlogs" onclick="switchMainView('vlogs')" class="nav-btn-mobile flex-1 py-1.5 rounded-full text-xs font-medium text-center text-stone-600 dark:text-stone-300">Vlogs</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT SHELL
+  ========================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======================= VIEW 1: FEED ======================= -->
+    <section id="viewFeed" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left / Center Editorial Feed Column -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- Editorial Greeting Banner -->
+        <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+          <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 font-semibold mb-1.5">Saturday Editorial Edition</p>
+              <h1 class="font-serif text-2xl sm:text-3xl font-normal leading-snug text-stone-900 dark:text-white">
+                Unfiltered thoughts, <span class="italic text-stone-600 dark:text-stone-300">daily light,</span> and important life moments.
+              </h1>
+            </div>
+            <button onclick="openComposerModal()" class="shrink-0 self-start sm:self-auto px-4 py-2 rounded-full border border-editorial-border dark:border-editorial-darkBorder hover:border-emerald-500 text-xs font-medium bg-stone-50 dark:bg-stone-800/60 transition-colors">
+              Write a thought &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Star Stories / Quick Photo ID Bar -->
+        <div class="overflow-x-auto no-scrollbar pb-1">
+          <div id="starStoriesBar" class="flex items-center gap-4 min-w-max"></div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-filter="all" onclick="setFeedFilter('all')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-stone-900 text-white dark:bg-white dark:text-stone-900 shadow-sm">
+            All
+          </button>
+          <button data-filter="thought" onclick="setFeedFilter('thought')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-stone-400">
+            Thoughts
+          </button>
+          <button data-filter="image" onclick="setFeedFilter('image')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-stone-400">
+            Photo Updates
+          </button>
+          <button data-filter="vlog" onclick="setFeedFilter('vlog')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-stone-400">
+            Daily Life Vlogs
+          </button>
+          <button data-filter="important" onclick="setFeedFilter('important')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-stone-400">
+            Important Life
+          </button>
+          <button data-filter="saved" onclick="setFeedFilter('saved')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-stone-400">
+            Saved
+          </button>
+        </div>
+
+        <!-- Feed Posts Container -->
+        <div id="feedContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        
+        <!-- Mini Active Star Photo ID Widget -->
+        <div id="sidebarIdCard" class="rounded-3xl overflow-hidden border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard shadow-sm"></div>
+
+        <!-- Trending Stars Widget -->
+        <div class="rounded-3xl p-5 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-lg font-medium">Verified Beings</h2>
+            <button onclick="switchMainView('stars')" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline">View all</button>
+          </div>
+          <div id="sidebarTrendingStars" class="space-y-3.5"></div>
+        </div>
+
+        <!-- Important Life Moments Widget -->
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-amber-50/90 via-white to-sky-50/70 dark:from-[#1D1B16] dark:via-[#161818] dark:to-[#131C21] border border-amber-200/70 dark:border-amber-900/40 shadow-sm">
+          <div class="flex items-center gap-2 mb-3.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-soft-pulse"></span>
+            <h2 class="font-serif text-lg font-medium">Important Life Moments</h2>
+          </div>
+          <div id="sidebarMilestones" class="space-y-3"></div>
+        </div>
+
+        <p class="text-[11px] text-center text-stone-400 px-4">
+          being. &mdash; Editorial Journal & Star ID Registry. All posts, likes &amp; custom Photo IDs are stored locally in your browser.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ======================= VIEW 2: STARS DIRECTORY ======================= -->
+    <section id="viewStars" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-editorial-border dark:border-editorial-darkBorder pb-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Official Registry</p>
+          <h1 class="font-serif text-3xl sm:text-4xl">Real Star Photo IDs</h1>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">Models, actors, and actresses sharing verified reflections &amp; daily life.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterStarsDirectory('all')" data-role="all" class="role-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white dark:bg-white dark:text-stone-900">All</button>
+          <button onclick="filterStarsDirectory('Actress')" data-role="Actress" class="role-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300">Actress</button>
+          <button onclick="filterStarsDirectory('Actor')" data-role="Actor" class="role-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300">Actor</button>
+          <button onclick="filterStarsDirectory('Model')" data-role="Model" class="role-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300">Model</button>
+          <button onclick="openCreateStarModal()" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700">+ Create ID</button>
+        </div>
+      </div>
+
+      <div id="starsDirectoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ======================= VIEW 3: DAILY VLOGS ======================= -->
+    <section id="viewVlogs" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-editorial-border dark:border-editorial-darkBorder pb-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-sky-600 dark:text-sky-400 font-semibold mb-1">Cinema &amp; Daily Life</p>
+          <h1 class="font-serif text-3xl sm:text-4xl">Daily Life Vlogs</h1>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">Behind-the-scenes mornings, travel diaries, and quiet rehearsals.</p>
+        </div>
+        <button onclick="openComposerModal('vlog')" class="self-start sm:self-auto px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium shadow-sm transition-colors">
+          + Upload Vlog Update
+        </button>
+      </div>
+
+      <div id="vlogsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL: STAR FULL PROFILE & OFFICIAL PHOTO ID
+  ========================================================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-stone-950/70 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-editorial-bg dark:bg-editorial-darkBg border border-editorial-border dark:border-editorial-darkBorder shadow-2xl relative">
+      <!-- Close Button -->
+      <button onclick="closeModal('profileModal')" class="sticky top-4 float-right mr-4 z-20 p-2 rounded-full bg-stone-900/60 hover:bg-stone-900 text-white backdrop-blur-md transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="profileModalContent"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: VLOG INTERACTIVE VIDEO / STORYBOARD PLAYER
+  ========================================================== -->
+  <div id="vlogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-stone-950/85 backdrop-blur-md">
+    <div class="animate-modal w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-3xl bg-[#111313] text-white border border-stone-800 shadow-2xl">
+      <div id="vlogModalContent"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: + SHARE UPDATE COMPOSER
+  ========================================================== -->
+  <div id="composerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/70 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Publish to being.</p>
+          <h2 class="font-serif text-2xl mt-0.5">Share an Update</h2>
+        </div>
+        <button onclick="closeModal('composerModal')" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="composerForm" onsubmit="handlePublishPost(event)" class="space-y-4">
+        <!-- Posting as indicator -->
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-editorial-border dark:border-editorial-darkBorder">
+          <img id="composerAvatar" src="" alt="" class="w-10 h-10 rounded-full object-cover" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs text-stone-400">Posting as</p>
+            <p id="composerAuthorName" class="text-sm font-semibold truncate"></p>
+          </div>
+          <span id="composerAuthorId" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"></span>
+        </div>
+
+        <!-- Post Type Selector -->
+        <div>
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-2">Update Type</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="postType" value="thought" checked onchange="updateComposerFields()" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder text-xs font-medium peer-checked:bg-stone-900 peer-checked:text-white dark:peer-checked:bg-white dark:peer-checked:text-stone-900 transition-all">Thought</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="postType" value="image" onchange="updateComposerFields()" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder text-xs font-medium peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition-all">Photo</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="postType" value="vlog" onchange="updateComposerFields()" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder text-xs font-medium peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 transition-all">Daily Vlog</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="postType" value="important" onchange="updateComposerFields()" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder text-xs font-medium peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition-all">Important</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Title (for Vlog / Important) -->
+        <div id="composerTitleWrap" class="hidden">
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Headline / Milestone Title</label>
+          <input type="text" id="composerTitle" placeholder="e.g., Morning Call Time in Milan or Wrap Day Reflections" class="w-full px-3.5 py-2.5 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <!-- Main Text / Thought -->
+        <div>
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Your Thought / Caption</label>
+          <textarea id="composerContent" rows="4" required placeholder="Share what is on your mind today..." class="w-full px-3.5 py-2.5 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm font-serif focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <!-- Mood & Location Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Mood / Tag</label>
+            <input type="text" id="composerMood" placeholder="e.g., On Solitude, Behind the Scenes" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Location</label>
+            <input type="text" id="composerLocation" placeholder="e.g., Paris, France" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Media Upload / URL -->
+        <div id="composerMediaWrap" class="hidden space-y-2">
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400">Upload Image / Video or Paste URL</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="file" id="composerFile" accept="image/*,video/*" onchange="handleComposerFilePreview(event)" class="text-xs file:mr-3 file:py-2 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-900/40 dark:file:text-emerald-300" />
+          </div>
+          <input type="url" id="composerMediaUrl" placeholder="Or paste image/video URL (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <div id="composerPreview" class="hidden mt-2 rounded-2xl overflow-hidden border border-editorial-border dark:border-editorial-darkBorder max-h-48"></div>
+        </div>
+
+        <!-- Vlog Duration -->
+        <div id="composerDurationWrap" class="hidden">
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Vlog Duration</label>
+          <input type="text" id="composerDuration" placeholder="e.g., 04:28" class="w-full sm:w-40 px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('composerModal')" class="px-4 py-2 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">Publish Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CREATE / EDIT CUSTOM STAR PHOTO ID
+  ========================================================== -->
+  <div id="createStarModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/70 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Official Press &amp; Talent Card</p>
+          <h2 class="font-serif text-2xl mt-0.5">Create Custom Star Photo ID</h2>
+        </div>
+        <button onclick="closeModal('createStarModal')" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="createStarForm" onsubmit="handleCreateStar(event)" class="space-y-4">
+        <div class="flex items-center gap-4">
+          <img id="newStarAvatarPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Preview" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-emerald-500/40" />
+          <div class="flex-1">
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Upload Portrait Photo</label>
+            <input type="file" accept="image/*" onchange="handleStarPhotoUpload(event)" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:bg-emerald-50 file:text-emerald-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Full Name</label>
+            <input type="text" id="newStarName" required placeholder="e.g., Maya Rahman" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Role</label>
+            <select id="newStarRole" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Model">Model</option>
+              <option value="Actress">Actress</option>
+              <option value="Actor">Actor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Current City</label>
+            <input type="text" id="newStarLocation" placeholder="e.g., Dhaka / Paris" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Current Project</label>
+            <input type="text" id="newStarProject" placeholder="e.g., Autumn Runway Campaign" class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Short Bio</label>
+          <textarea id="newStarBio" rows="2" placeholder="Editorial model & storyteller drawn to quiet architecture and film." class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">Life Mantra (Serif Quote)</label>
+          <input type="text" id="newStarMantra" placeholder="e.g., Elegance is refusing to rush." class="w-full px-3.5 py-2 rounded-xl border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-sm font-serif italic focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-[11px] font-mono text-stone-400">Unique BEING-ID auto-generated</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('createStarModal')" class="px-4 py-2 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">Issue Photo ID</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toastInner" class="px-5 py-2.5 rounded-full bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-medium shadow-xl flex items-center gap-2">
+      <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Saved</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (ZERO-DEPENDENCY VANILLA JS)
+  ========================================================== -->
+  <script>
+    const STORAGE_KEY = 'being_platform_state_v1';
+
+    // Default curated Stars with reliable Unsplash editorial portraits
+    const DEFAULT_STARS = [
+      {
+        id: 'star_elena',
+        beingId: 'BEING-ID #0419',
+        name: 'Elena Rostova',
+        handle: '@elenarostova',
+        role: 'Actress',
+        location: 'Milan, Italy',
+        verified: true,
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+        cover: 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?auto=format&fit=crop&w=1400&q=80',
+        bio: 'Independent cinema actress, amateur film photographer, and obsessive reader of mid-century screenplays.',
+        currentProject: 'Feature film "The Glass Orchard" (In Post-Production)',
+        mantra: 'Stillness is where every honest performance begins.',
+        followers: 428400,
+        following: 194,
+        gallery: [
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'
+        ],
+        milestones: [
+          { date: 'Dec 2026', title: 'Best Actress Nomination — Turin Film Festival', note: 'Honored to be recognized alongside so many fearless storytellers.' },
+          { date: 'Sep 2026', title: 'Wrapped 42 Days on "The Glass Orchard"', note: 'Left a piece of my heart in Lake Como.' },
+          { date: 'Apr 2026', title: 'Launched Youth Theatre Scholarship', note: 'Supporting 12 emerging actors from regional towns.' }
+        ]
+      },
+      {
+        id: 'star_julian',
+        beingId: 'BEING-ID #0284',
+        name: 'Julian Vance',
+        handle: '@julianvance',
+        role: 'Actor',
+        location: 'London, UK',
+        verified: true,
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+        cover: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80',
+        bio: 'Stage and screen actor. Collecting vinyl records, espresso bars, and quiet morning walks along the Thames.',
+        currentProject: 'West End revival of "Winter Harbour"',
+        mantra: 'Do the work quietly, let the frame speak.',
+        followers: 312900,
+        following: 128,
+        gallery: [
+          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80'
+        ],
+        milestones: [
+          { date: 'Nov 2026', title: 'Opening Night at Wyndham’s Theatre', note: 'Standing ovation on night one. Forever grateful to this cast.' },
+          { date: 'Jul 2026', title: 'Directorial Debut Short Film', note: 'Premiered in Edinburgh to a sold-out screening room.' }
+        ]
+      },
+      {
+        id: 'star_sora',
+        beingId: 'BEING-ID #0512',
+        name: 'Sora Takahashi',
+        handle: '@soratakahashi',
+        role: 'Model',
+        location: 'Tokyo, Japan',
+        verified: true,
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+        cover: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=80',
+        bio: 'High-fashion editorial model & ceramicist. Balancing runway weeks between Tokyo, Paris, and Seoul.',
+        currentProject: 'Spring/Summer Lookbook — Atelier Kō',
+        mantra: 'Light changes every minute; stay soft enough to catch it.',
+        followers: 589200,
+        following: 211,
+        gallery: [
+          'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80'
+        ],
+        milestones: [
+          { date: 'Oct 2026', title: 'First Solo Ceramics Exhibition', note: '40 handmade tea vessels sold out on opening weekend.' },
+          { date: 'Jun 2026', title: 'Paris Fashion Week Closing Look', note: 'Walking in silence under the glass roof at dawn.' }
+        ]
+      },
+      {
+        id: 'star_amara',
+        beingId: 'BEING-ID #0673',
+        name: 'Amara Okafor',
+        handle: '@amaraokafor',
+        role: 'Model',
+        location: 'Paris, France',
+        verified: true,
+        avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80',
+        cover: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1400&q=80',
+        bio: 'Runway model, sustainable fashion advocate, and host of the weekly "Letters from Backstage" vlog.',
+        currentProject: 'Global Ambassador — Maison Lumière Eco',
+        mantra: 'Carry your roots into every room you enter.',
+        followers: 495100,
+        following: 302,
+        gallery: [
+          'https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80'
+        ],
+        milestones: [
+          { date: 'Dec 2026', title: 'Charity Gala Keynote Speaker', note: 'Raised funds for clean-water textile cooperatives.' },
+          { date: 'May 2026', title: 'Cover Story — Vogue Editorial', note: 'Shot on 120mm film in southern France.' }
+        ]
+      },
+      {
+        id: 'star_mateo',
+        beingId: 'BEING-ID #0791',
+        name: 'Mateo Silva',
+        handle: '@mateosilva',
+        role: 'Actor',
+        location: 'Madrid, Spain',
+        verified: true,
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+        cover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80',
+        bio: 'Television & cinema actor, acoustic guitarist, and early-morning coastal runner.',
+        currentProject: 'Series Season 2 — "Meridian"',
+        mantra: 'Stay curious longer than you stay certain.',
+        followers: 274600,
+        following: 165,
+        gallery: [
+          'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
+        ],
+        milestones: [
+          { date: 'Aug 2026', title: 'Completed First Feature Score Collaboration', note: 'Wrote two acoustic cues for our closing credits.' }
+        ]
+      }
+    ];
+
+    // Default Editorial Feed Posts
+    const DEFAULT_POSTS = [
+      {
+        id: 'post_1',
+        starId: 'star_elena',
+        type: 'important',
+        title: 'Award Nomination — Turin Film Festival',
+        content: 'Woke up to the news that our quiet, stubborn little film received a Best Actress nomination. Making independent cinema takes years of belief in the dark. Thank you to everyone who stayed with us until the final frame.',
+        mood: 'Gratitude & Milestone',
+        location: 'Milan, Italy',
+        timestamp: '2h ago',
+        likes: 18420,
+        liked: false,
+        bookmarked: true,
+        media: 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?auto=format&fit=crop&w=1200&q=80',
+        comments: [
+          { id: 'c1', author: 'Julian Vance', text: 'So deeply deserved, Elena. That final monologue was unforgettable.', time: '1h ago' },
+          { id: 'c2', author: 'Sora Takahashi', text: 'Celebrating you from Tokyo tonight!', time: '45m ago' }
+        ]
+      },
+      {
+        id: 'post_2',
+        starId: 'star_sora',
+        type: 'thought',
+        title: '',
+        content: 'Between call times and airport lounges, I have started keeping ten minutes of absolute silence before I look at a mirror. The camera always sees the noise you brought into the room.',
+        mood: 'On Solitude',
+        location: 'Aoyama, Tokyo',
+        timestamp: '5h ago',
+        likes: 12910,
+        liked: true,
+        bookmarked: false,
+        comments: [
+          { id: 'c3', author: 'Amara Okafor', text: 'Stealing this ritual for Paris Fashion Week.', time: '3h ago' }
+        ]
+      },
+      {
+        id: 'post_3',
+        starId: 'star_julian',
+        type: 'vlog',
+        title: 'Morning Call Time & Backstage Espresso in London',
+        content: 'A slow 4-minute diary from the drizzle along the Southbank, line runs in my dressing room, and the quiet hour right before the house lights drop.',
+        mood: 'Daily Life Vlog',
+        location: 'London, UK',
+        duration: '04:18',
+        views: '142K views',
+        timestamp: '9h ago',
+        likes: 9420,
+        liked: false,
+        bookmarked: false,
+        media: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80',
+        chapters: [
+          { time: '00:00', label: '06:30 AM — Rainy Walk to the Theatre' },
+          { time: '01:15', label: 'Dressing Room Tea & Script Notes' },
+          { time: '02:40', label: 'Lighting Check on Main Stage' },
+          { time: '03:50', label: 'Curtain Call Reflection' }
+        ],
+        comments: [
+          { id: 'c4', author: 'Mateo Silva', text: 'The pacing of this vlog feels like a short film.', time: '6h ago' }
+        ]
+      },
+      {
+        id: 'post_4',
+        starId: 'star_amara',
+        type: 'image',
+        title: '',
+        content: 'Golden hour test shoot on 35mm before the gala tonight. No retouching, just warm wind and late-December sun bouncing off old limestone.',
+        mood: 'Behind the Scenes',
+        location: 'Le Marais, Paris',
+        timestamp: '1d ago',
+        likes: 24380,
+        liked: false,
+        bookmarked: false,
+        media: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80',
+        comments: []
+      },
+      {
+        id: 'post_5',
+        starId: 'star_mateo',
+        type: 'vlog',
+        title: 'Sunday Acoustic Session & Coastal Run',
+        content: 'Stepping away from the script for a full day. Running six kilometers by the water and recording a rough guitar sketch on the balcony.',
+        mood: 'Weekend Diary',
+        location: 'Valencia, Spain',
+        duration: '03:45',
+        views: '88K views',
+        timestamp: '2d ago',
+        likes: 7650,
+        liked: false,
+        bookmarked: false,
+        media: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80',
+        chapters: [
+          { time: '00:00', label: 'Sunrise Warm-Up by the Pier' },
+          { time: '01:20', label: 'Homemade Cortado & Vinyl Spin' },
+          { time: '02:35', label: 'New Acoustic Melody Sketch' }
+        ],
+        comments: []
+      }
+    ];
+
+    // App State
+    let state = {
+      theme: 'light',
+      currentView: 'feed',
+      feedFilter: 'all',
+      roleFilter: 'all',
+      activeUserId: 'star_elena',
+      stars: [],
+      posts: [],
+      followedIds: ['star_sora', 'star_julian'],
+      expandedComments: {}
+    };
+
+    // Temporary uploaded media data URLs for composer / create star
+    let tempComposerMedia = '';
+    let tempComposerMediaType = 'image';
+    let tempNewStarPhoto = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+    let activeProfileTab = 'posts';
+    let activeProfileStarId = null;
+    let vlogPlaying = true;
+
+    // Load & persist state
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            stars: Array.isArray(parsed.stars) && parsed.stars.length ? parsed.stars : DEFAULT_STARS,
+            posts: Array.isArray(parsed.posts) && parsed.posts.length ? parsed.posts : DEFAULT_POSTS,
+            followedIds: Array.isArray(parsed.followedIds) ? parsed.followedIds : ['star_sora', 'star_julian']
+          };
+        } else {
+          state.stars = JSON.parse(JSON.stringify(DEFAULT_STARS));
+          state.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+          saveState();
+        }
+      } catch (err) {
+        state.stars = JSON.parse(JSON.stringify(DEFAULT_STARS));
+        state.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          activeUserId: state.activeUserId,
+          stars: state.stars,
+          posts: state.posts,
+          followedIds: state.followedIds
+        }));
+      } catch (err) {
+        // Fallback silently if storage quota exceeded by large base64 uploads
+      }
+    }
+
+    // Theme Handling
+    function applyTheme() {
+      if (state.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      showToast(state.theme === 'dark' ? 'Dark editorial mode' : 'Light editorial mode');
+    }
+
+    // Helper: Get Star by ID
+    function getStar(id) {
+      return state.stars.find(s => s.id === id) || state.stars[0];
+    }
+
+    function formatNumber(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Verified Badge SVG
+    function verifiedSvg(cls = 'w-4 h-4') {
+      return `<svg class="${cls} text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" title="Verified Being">
+        <path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+      </svg>`;
+    }
+
+    // Toast notification
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Navigation Views
+    function switchMainView(view) {
+      state.currentView = view;
+      document.getElementById('viewFeed').classList.toggle('hidden', view !== 'feed');
+      document.getElementById('viewStars').classList.toggle('hidden', view !== 'stars');
+      document.getElementById('viewVlogs').classList.toggle('hidden', view !== 'vlogs');
+
+      // Update Desktop nav styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.className = active
+          ? 'nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+          : 'nav-btn px-3.5 py-2 rounded-full text-sm font-medium transition-colors text-stone-600 hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800';
+      });
+
+      // Update Mobile nav styles
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.className = active
+          ? 'nav-btn-mobile flex-1 py-1.5 rounded-full text-xs font-medium text-center bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+          : 'nav-btn-mobile flex-1 py-1.5 rounded-full text-xs font-medium text-center text-stone-600 dark:text-stone-300';
+      });
+
+      if (view === 'stars') renderStarsDirectory();
+      if (view === 'vlogs') renderVlogsGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Header Active Profile Menu
+    function renderHeaderUser() {
+      const user = getStar(state.activeUserId);
+      document.getElementById('activeUserAvatar').src = user.avatar;
+      document.getElementById('activeUserNameShort').textContent = user.name.split(' ')[0];
+      document.getElementById('menuActiveName').textContent = user.name;
+      document.getElementById('menuActiveId').textContent = user.beingId;
+
+      const list = document.getElementById('switchPersonaList');
+      list.innerHTML = state.stars.map(s => `
+        <button onclick="switchActivePersona('${s.id}')" class="w-full px-4 py-2 flex items-center gap-2.5 text-left hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors ${s.id === state.activeUserId ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : ''}">
+          <img src="${s.avatar}" class="w-7 h-7 rounded-full object-cover" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-medium truncate">${escapeHtml(s.name)}</p>
+            <p class="text-[10px] text-stone-400 truncate">${escapeHtml(s.role)} &middot; ${s.beingId}</p>
+          </div>
+          ${s.id === state.activeUserId ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>' : ''}
+        </button>
+      `).join('');
+
+      renderSidebarIdCard();
+    }
+
+    function toggleProfileMenu() {
+      document.getElementById('profileMenuDropdown').classList.toggle('hidden');
+    }
+
+    function switchActivePersona(starId) {
+      state.activeUserId = starId;
+      saveState();
+      renderHeaderUser();
+      document.getElementById('profileMenuDropdown').classList.add('hidden');
+      const star = getStar(starId);
+      showToast(`Switched to ${star.name} (${star.beingId})`);
+    }
+
+    function openMyProfile() {
+      document.getElementById('profileMenuDropdown').classList.add('hidden');
+      openProfileModal(state.activeUserId);
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('profileMenuDropdown');
+      const trigger = document.getElementById('profileMenuTrigger');
+      if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && !trigger.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    // Render Star Stories Bar
+    function renderStarStoriesBar() {
+      const container = document.getElementById('starStoriesBar');
+      container.innerHTML = state.stars.map(s => `
+        <button onclick="openProfileModal('${s.id}')" class="flex flex-col items-center gap-1.5 group focus:outline-none">
+          <div class="p-[2.5px] rounded-full bg-gradient-to-tr from-emerald-500 via-sky-400 to-amber-400 group-hover:scale-105 transition-transform">
+            <div class="p-[2px] rounded-full bg-editorial-bg dark:bg-editorial-darkBg">
+              <img src="${s.avatar}" alt="${escapeHtml(s.name)}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover" />
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="text-[11px] font-medium text-stone-800 dark:text-stone-200 max-w-[72px] truncate">${escapeHtml(s.name.split(' ')[0])}</p>
+            <p class="text-[9px] uppercase tracking-wider text-stone-400">${escapeHtml(s.role)}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // Render Sidebar Official Mini Photo ID Card
+    function renderSidebarIdCard() {
+      const user = getStar(state.activeUserId);
+      document.getElementById('sidebarIdCard').innerHTML = `
+        <div class="relative p-5 bg-gradient-to-br from-stone-900 via-stone-800 to-emerald-950 text-white">
+          <div class="id-card-sheen absolute inset-0 pointer-events-none"></div>
+          <div class="relative flex items-start justify-between gap-3">
+            <div>
+              <span class="font-serif italic text-lg font-bold">being<span class="text-emerald-400 not-italic">.</span></span>
+              <p class="text-[9px] uppercase tracking-[0.25em] text-stone-300 mt-0.5">Official Star Photo ID</p>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-emerald-300">${user.beingId}</span>
+          </div>
+          <div class="relative mt-4 flex items-center gap-3.5">
+            <img src="${user.avatar}" class="w-14 h-14 rounded-2xl object-cover ring-2 ring-emerald-400/50 shadow-lg" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <p class="font-serif text-base font-medium truncate">${escapeHtml(user.name)}</p>
+                ${verifiedSvg('w-3.5 h-3.5')}
+              </div>
+              <p class="text-[11px] text-stone-300">${escapeHtml(user.role)} &middot; ${escapeHtml(user.location)}</p>
+              <p class="text-[11px] font-serif italic text-emerald-200/90 mt-1 line-clamp-1">"${escapeHtml(user.mantra)}"</p>
+            </div>
+          </div>
+          <div class="relative mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span class="text-stone-300"><strong class="text-white">${formatNumber(user.followers)}</strong> followers</span>
+            <button onclick="openProfileModal('${user.id}')" class="text-emerald-300 hover:text-emerald-200 font-medium">Open Full ID &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Sidebar Trending Stars & Important Milestones
+    function renderSidebarWidgets() {
+      const trending = document.getElementById('sidebarTrendingStars');
+      trending.innerHTML = state.stars.slice(0, 4).map(s => {
+        const isFollowing = state.followedIds.includes(s.id);
+        return `
+          <div class="flex items-center justify-between gap-2.5">
+            <button onclick="openProfileModal('${s.id}')" class="flex items-center gap-2.5 min-w-0 text-left group">
+              <img src="${s.avatar}" class="w-10 h-10 rounded-full object-cover ring-1 ring-stone-200 dark:ring-stone-700" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1">
+                  <p class="text-xs font-semibold truncate group-hover:text-emerald-600 transition-colors">${escapeHtml(s.name)}</p>
+                  ${verifiedSvg('w-3.5 h-3.5')}
+                </div>
+                <p class="text-[11px] text-stone-400 truncate">${escapeHtml(s.role)} &middot; ${formatNumber(s.followers)}</p>
+              </div>
+            </button>
+            <button onclick="toggleFollow('${s.id}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
+              isFollowing
+                ? 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300'
+                : 'bg-stone-900 dark:bg-white text-white dark:text-stone-900 hover:opacity-90'
+            }">
+              ${isFollowing ? 'Following' : 'Follow'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const milestonesWrap = document.getElementById('sidebarMilestones');
+      const importantPosts = state.posts.filter(p => p.type === 'important').slice(0, 3);
+      milestonesWrap.innerHTML = importantPosts.map(p => {
+        const star = getStar(p.starId);
+        return `
+          <button onclick="openProfileModal('${star.id}')" class="w-full text-left p-3 rounded-2xl bg-white/80 dark:bg-stone-900/60 border border-amber-200/50 dark:border-amber-800/30 hover:border-amber-400 transition-colors">
+            <div class="flex items-center justify-between text-[10px] text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider">
+              <span>${escapeHtml(star.name)}</span>
+              <span>${escapeHtml(p.timestamp)}</span>
+            </div>
+            <p class="font-serif text-sm mt-1 leading-snug text-stone-800 dark:text-stone-100">${escapeHtml(p.title || p.content.slice(0, 60) + '...')}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Feed Filtering
+    function setFeedFilter(filter) {
+      state.feedFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-stone-900 text-white dark:bg-white dark:text-stone-900 shadow-sm'
+          : 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300 hover:border-stone-400';
+      });
+      renderFeed();
+    }
+
+    // Render Main Editorial Feed
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      let list = state.posts;
+      if (state.feedFilter === 'saved') {
+        list = list.filter(p => p.bookmarked);
+      } else if (state.feedFilter !== 'all') {
+        list = list.filter(p => p.type === state.feedFilter);
+      }
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="rounded-3xl p-12 text-center bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder">
+            <p class="font-serif italic text-xl text-stone-500">No updates in this filter yet.</p>
+            <button onclick="openComposerModal()" class="mt-4 px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-medium">Share the first update</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(post => buildPostCardHtml(post)).join('');
+    }
+
+    // Post Card Builder
+    function buildPostCardHtml(post) {
+      const star = getStar(post.starId);
+      const isImportant = post.type === 'important';
+      const isThought = post.type === 'thought';
+      const isVlog = post.type === 'vlog';
+      const commentsOpen = !!state.expandedComments[post.id];
+
+      const badgeMap = {
+        thought: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300">Thought</span>',
+        image: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Photo Update</span>',
+        vlog: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">Daily Vlog</span>',
+        important: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Important Life</span>'
+      };
+
+      const borderClass = isImportant
+        ? 'border-amber-300 dark:border-amber-700/70 ring-1 ring-amber-200/60 dark:ring-amber-900/30 bg-gradient-to-br from-amber-50/40 via-white to-sky-50/30 dark:from-[#1B1914] dark:via-editorial-darkCard dark:to-[#13181C]'
+        : 'border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard';
+
+      // Media section
+      let mediaHtml = '';
+      if (isVlog && post.media) {
+        mediaHtml = `
+          <div onclick="openVlogModal('${post.id}')" class="relative mt-4 rounded-2xl overflow-hidden cursor-pointer group border border-stone-200 dark:border-stone-800 bg-stone-900 aspect-video">
+            ${post.mediaType === 'video'
+              ? `<video src="${post.media}" class="w-full h-full object-cover opacity-90"></video>`
+              : `<img src="${post.media}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />`
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-white/95 text-stone-900 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-sky-600/90 text-white text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm">Daily Vlog</span>
+              <span class="px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-medium backdrop-blur-sm">${escapeHtml(post.views || 'New')}</span>
+            </div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+              <p class="font-serif text-base sm:text-lg leading-snug drop-shadow">${escapeHtml(post.title || 'Daily Diary')}</p>
+              <span class="shrink-0 ml-3 px-2 py-0.5 rounded bg-black/70 text-[11px] font-mono">${escapeHtml(post.duration || '03:20')}</span>
+            </div>
+          </div>
+        `;
+      } else if (post.media) {
+        mediaHtml = `
+          <div class="mt-4 rounded-2xl overflow-hidden border border-editorial-border dark:border-editorial-darkBorder bg-stone-100 dark:bg-stone-900">
+            ${post.mediaType === 'video'
+              ? `<video src="${post.media}" controls class="w-full max-h-[520px] object-cover"></video>`
+              : `<img src="${post.media}" alt="Post update" loading="lazy" class="w-full max-h-[520px] object-cover" />`
+            }
+          </div>
+        `;
+      }
+
+      // Comments list
+      const commentsHtml = commentsOpen ? `
+        <div class="mt-4 pt-4 border-t border-editorial-border dark:border-editorial-darkBorder space-y-3">
+          <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+            ${post.comments.length ? post.comments.map(c => `
+              <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-xs">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-stone-800 dark:text-stone-100">${escapeHtml(c.author)}</span>
+                  <span class="text-[10px] text-stone-400">${escapeHtml(c.time)}</span>
+                </div>
+                <p class="text-stone-600 dark:text-stone-300 leading-relaxed">${escapeHtml(c.text)}</p>
+              </div>
+            `).join('') : `<p class="text-xs text-stone-400 italic">Be the first to leave a reflection.</p>`}
+          </div>
+          <form onsubmit="handleAddComment(event, '${post.id}')" class="flex gap-2">
+            <input type="text" id="commentInput_${post.id}" placeholder="Write a thoughtful comment..." required class="flex-1 px-3.5 py-2 rounded-full border border-editorial-border dark:border-editorial-darkBorder bg-stone-50 dark:bg-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="submit" class="px-4 py-2 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-medium hover:opacity-90">Post</button>
+          </form>
+        </div>
+      ` : '';
+
+      return `
+        <article class="rounded-3xl p-5 sm:p-6 border ${borderClass} shadow-sm transition-shadow hover:shadow-md">
+          <!-- Post Header -->
+          <div class="flex items-start justify-between gap-3">
+            <button onclick="openProfileModal('${star.id}')" class="flex items-center gap-3 text-left group min-w-0">
+              <img src="${star.avatar}" alt="${escapeHtml(star.name)}" class="w-11 h-11 rounded-full object-cover ring-2 ring-stone-200 dark:ring-stone-700 group-hover:ring-emerald-500 transition-all" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-semibold truncate group-hover:text-emerald-600 transition-colors">${escapeHtml(star.name)}</span>
+                  ${verifiedSvg('w-3.5 h-3.5')}
+                  <span class="hidden sm:inline text-[10px] font-mono text-stone-400">${star.beingId}</span>
+                </div>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                  ${escapeHtml(star.role)} &middot; ${escapeHtml(post.location || star.location)} &middot; ${escapeHtml(post.timestamp)}
+                </p>
+              </div>
+            </button>
+            <div class="shrink-0 flex flex-col items-end gap-1">
+              ${badgeMap[post.type] || ''}
+            </div>
+          </div>
+
+          <!-- Post Body -->
+          <div class="mt-4">
+            ${post.title && !isVlog ? `<h3 class="font-serif text-xl sm:text-2xl font-normal mb-2 leading-snug text-stone-900 dark:text-white">${escapeHtml(post.title)}</h3>` : ''}
+            ${isThought
+              ? `<blockquote class="font-serif italic text-xl sm:text-2xl leading-relaxed text-stone-800 dark:text-stone-100 py-3 pl-4 border-l-2 border-emerald-500">“${escapeHtml(post.content)}”</blockquote>`
+              : `<p class="text-sm sm:text-[15px] leading-relaxed text-stone-700 dark:text-stone-200">${escapeHtml(post.content)}</p>`
+            }
+            ${post.mood ? `<span class="inline-block mt-3 text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-300"># ${escapeHtml(post.mood)}</span>` : ''}
+          </div>
+
+          ${mediaHtml}
+
+          <!-- Action Bar -->
+          <div class="mt-4 pt-3 border-t border-editorial-border dark:border-editorial-darkBorder flex items-center justify-between">
+            <div class="flex items-center gap-4 sm:gap-5">
+              <!-- Like -->
+              <button onclick="toggleLike('${post.id}')" class="flex items-center gap-1.5 text-xs font-medium transition-colors ${post.liked ? 'text-rose-500' : 'text-stone-500 dark:text-stone-400 hover:text-rose-500'}">
+                <svg id="heartIcon_${post.id}" class="w-5 h-5 ${post.liked ? 'fill-current animate-heart' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                </svg>
+                <span>${formatNumber(post.likes)}</span>
+              </button>
+
+              <!-- Comment -->
+              <button onclick="toggleComments('${post.id}')" class="flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-emerald-600 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z"/>
+                </svg>
+                <span>${post.comments.length}</span>
+              </button>
+
+              <!-- Share -->
+              <button onclick="sharePost('${post.id}')" class="flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-sky-600 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/>
+                </svg>
+                <span class="hidden sm:inline">Share</span>
+              </button>
+            </div>
+
+            <!-- Bookmark -->
+            <button onclick="toggleBookmark('${post.id}')" class="p-1.5 rounded-full transition-colors ${post.bookmarked ? 'text-amber-500' : 'text-stone-400 hover:text-amber-500'}" title="Save update">
+              <svg class="w-5 h-5 ${post.bookmarked ? 'fill-current' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/>
+              </svg>
+            </button>
+          </div>
+
+          ${commentsHtml}
+        </article>
+      `;
+    }
+
+    // Engagement Handlers
+    function toggleLike(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      saveState();
+      renderFeed();
+      if (state.currentView === 'vlogs') renderVlogsGrid();
+      if (activeProfileStarId) renderProfileModalContent(activeProfileStarId);
+    }
+
+    function toggleBookmark(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.bookmarked = !post.bookmarked;
+      saveState();
+      renderFeed();
+      showToast(post.bookmarked ? 'Saved to your collection' : 'Removed from saved');
+    }
+
+    function toggleComments(postId) {
+      state.expandedComments[postId] = !state.expandedComments[postId];
+      renderFeed();
+    }
+
+    function handleAddComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`commentInput_${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = state.posts.find(p => p.id === postId);
+      const user = getStar(state.activeUserId);
+      post.comments.push({
+        id: 'c_' + Date.now(),
+        author: user.name,
+        text,
+        time: 'Just now'
+      });
+      saveState();
+      renderFeed();
+      showToast('Comment posted');
+    }
+
+    function sharePost(postId) {
+      const dummy = document.createElement('input');
+      dummy.value = `${window.location.href.split('#')[0]}#post-${postId}`;
+      document.body.appendChild(dummy);
+      dummy.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(dummy);
+      showToast('Editorial link copied to clipboard');
+    }
+
+    function toggleFollow(starId) {
+      const star = getStar(starId);
+      const idx = state.followedIds.indexOf(starId);
+      if (idx >= 0) {
+        state.followedIds.splice(idx, 1);
+        star.followers = Math.max(0, star.followers - 1);
+        showToast(`Unfollowed ${star.name}`);
+      } else {
+        state.followedIds.push(starId);
+        star.followers += 1;
+        showToast(`Now following ${star.name}`);
+      }
+      saveState();
+      renderSidebarWidgets();
+      renderSidebarIdCard();
+      if (state.currentView === 'stars') renderStarsDirectory();
+      if (activeProfileStarId === starId) renderProfileModalContent(starId);
+    }
+
+    // Stars Directory View
+    function filterStarsDirectory(role) {
+      state.roleFilter = role;
+      document.querySelectorAll('.role-filter-btn').forEach(btn => {
+        const active = btn.dataset.role === role;
+        btn.className = active
+          ? 'role-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+          : 'role-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder text-stone-600 dark:text-stone-300';
+      });
+      renderStarsDirectory();
+    }
+
+    function renderStarsDirectory() {
+      const grid = document.getElementById('starsDirectoryGrid');
+      const list = state.roleFilter === 'all'
+        ? state.stars
+        : state.stars.filter(s => s.role === state.roleFilter);
+
+      grid.innerHTML = list.map(s => {
+        const isFollowing = state.followedIds.includes(s.id);
+        return `
+          <div class="rounded-3xl overflow-hidden bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <!-- Cover -->
+            <div class="h-28 relative bg-stone-900 cursor-pointer" onclick="openProfileModal('${s.id}')">
+              <img src="${s.cover}" class="w-full h-full object-cover opacity-80" />
+              <div class="id-card-sheen absolute inset-0"></div>
+              <span class="absolute top-3 left-3 text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-black/60 text-emerald-300 backdrop-blur-sm border border-white/15">${s.beingId}</span>
+            </div>
+            <!-- Content -->
+            <div class="px-5 pb-5 flex-1 flex flex-col">
+              <div class="-mt-10 flex items-end justify-between gap-3">
+                <img src="${s.avatar}" onclick="openProfileModal('${s.id}')" class="w-20 h-20 rounded-2xl object-cover ring-4 ring-white dark:ring-editorial-darkCard shadow-md cursor-pointer" />
+                <button onclick="toggleFollow('${s.id}')" class="px-4 py-1.5 rounded-full text-xs font-medium transition-all ${
+                  isFollowing
+                    ? 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                }">
+                  ${isFollowing ? 'Following' : 'Follow'}
+                </button>
+              </div>
+              <div class="mt-3">
+                <div class="flex items-center gap-1.5">
+                  <h3 onclick="openProfileModal('${s.id}')" class="font-serif text-xl cursor-pointer hover:text-emerald-600 transition-colors">${escapeHtml(s.name)}</h3>
+                  ${verifiedSvg('w-4 h-4')}
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400">${escapeHtml(s.role)} &middot; ${escapeHtml(s.location)}</p>
+                <p class="text-xs text-stone-600 dark:text-stone-300 mt-2.5 line-clamp-2 leading-relaxed">${escapeHtml(s.bio)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-editorial-border dark:border-editorial-darkBorder flex items-center justify-between text-xs mt-auto">
+                <span class="text-stone-500"><strong class="text-stone-900 dark:text-white">${formatNumber(s.followers)}</strong> followers</span>
+                <button onclick="openProfileModal('${s.id}')" class="font-medium text-emerald-600 dark:text-emerald-400 hover:underline">View Photo ID &rarr;</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Daily Vlogs View
+    function renderVlogsGrid() {
+      const grid = document.getElementById('vlogsGrid');
+      const vlogs = state.posts.filter(p => p.type === 'vlog');
+      grid.innerHTML = vlogs.map(p => {
+        const star = getStar(p.starId);
+        return `
+          <div onclick="openVlogModal('${p.id}')" class="rounded-3xl overflow-hidden bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-sm hover:shadow-lg transition-all cursor-pointer group">
+            <div class="relative aspect-video bg-stone-900">
+              ${p.mediaType === 'video'
+                ? `<video src="${p.media}" class="w-full h-full object-cover opacity-90"></video>`
+                : `<img src="${p.media}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />`
+              }
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-white/95 text-stone-900 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/75 text-white text-[11px] font-mono">${escapeHtml(p.duration || '03:20')}</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2.5 mb-2">
+                <img src="${star.avatar}" class="w-7 h-7 rounded-full object-cover" />
+                <span class="text-xs font-medium">${escapeHtml(star.name)}</span>
+                <span class="text-[11px] text-stone-400">&middot; ${escapeHtml(p.views || 'New')}</span>
+              </div>
+              <h3 class="font-serif text-lg leading-snug group-hover:text-sky-600 transition-colors">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 line-clamp-2">${escapeHtml(p.content)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Star Full Profile Modal
+    function openProfileModal(starId) {
+      activeProfileStarId = starId;
+      activeProfileTab = 'posts';
+      renderProfileModalContent(starId);
+      document.getElementById('profileModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function switchProfileTab(tab) {
+      activeProfileTab = tab;
+      if (activeProfileStarId) renderProfileModalContent(activeProfileStarId);
+    }
+
+    function renderProfileModalContent(starId) {
+      const s = getStar(starId);
+      const isFollowing = state.followedIds.includes(s.id);
+      const starPosts = state.posts.filter(p => p.starId === s.id);
+      const starVlogs = starPosts.filter(p => p.type === 'vlog');
+
+      let tabBody = '';
+      if (activeProfileTab === 'posts') {
+        tabBody = starPosts.length
+          ? `<div class="space-y-4">${starPosts.map(p => buildPostCardHtml(p)).join('')}</div>`
+          : `<p class="text-center py-10 font-serif italic text-stone-400">No published updates yet.</p>`;
+      } else if (activeProfileTab === 'vlogs') {
+        tabBody = starVlogs.length
+          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${starVlogs.map(p => `
+              <div onclick="openVlogModal('${p.id}')" class="rounded-2xl overflow-hidden border border-editorial-border dark:border-editorial-darkBorder bg-white dark:bg-editorial-darkCard cursor-pointer group">
+                <div class="relative aspect-video bg-stone-900">
+                  <img src="${p.media}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                  <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full bg-white text-stone-900 flex items-center justify-center shadow-lg"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                  </div>
+                  <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-mono">${escapeHtml(p.duration || '03:20')}</span>
+                </div>
+                <div class="p-3">
+                  <p class="font-serif text-sm font-medium">${escapeHtml(p.title)}</p>
+                </div>
+              </div>
+            `).join('')}</div>`
+          : `<p class="text-center py-10 font-serif italic text-stone-400">No daily vlogs uploaded yet.</p>`;
+      } else if (activeProfileTab === 'gallery') {
+        const imgs = [...(s.gallery || []), ...starPosts.filter(p => p.media && p.mediaType !== 'video').map(p => p.media)];
+        tabBody = imgs.length
+          ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${imgs.map(url => `
+              <div class="rounded-2xl overflow-hidden aspect-[4/5] bg-stone-200 dark:bg-stone-800">
+                <img src="${url}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+            `).join('')}</div>`
+          : `<p class="text-center py-10 font-serif italic text-stone-400">No gallery portraits yet.</p>`;
+      } else if (activeProfileTab === 'milestones') {
+        const ms = s.milestones || [];
+        tabBody = ms.length
+          ? `<div class="space-y-4 border-l-2 border-amber-400 pl-5 ml-2">${ms.map(m => `
+              <div class="relative p-4 rounded-2xl bg-white dark:bg-editorial-darkCard border border-amber-200/60 dark:border-amber-900/40">
+                <span class="absolute -left-[29px] top-5 w-3.5 h-3.5 rounded-full bg-amber-400 ring-4 ring-editorial-bg dark:ring-editorial-darkBg"></span>
+                <span class="text-[10px] uppercase tracking-widest font-semibold text-amber-600 dark:text-amber-400">${escapeHtml(m.date)}</span>
+                <h4 class="font-serif text-lg mt-0.5">${escapeHtml(m.title)}</h4>
+                <p class="text-xs text-stone-600 dark:text-stone-300 mt-1">${escapeHtml(m.note)}</p>
+              </div>
+            `).join('')}</div>`
+          : `<p class="text-center py-10 font-serif italic text-stone-400">Life milestones timeline is empty.</p>`;
+      }
+
+      document.getElementById('profileModalContent').innerHTML = `
+        <!-- Cover Image -->
+        <div class="h-44 sm:h-56 relative bg-stone-900">
+          <img src="${s.cover}" class="w-full h-full object-cover opacity-80" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
+        </div>
+
+        <div class="px-5 sm:px-8 pb-8 -mt-16 relative z-10">
+          <!-- Official Glossy Star Photo ID Card Header -->
+          <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-editorial-darkCard border border-editorial-border dark:border-editorial-darkBorder shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+              <div class="relative shrink-0">
+                <img src="${s.avatar}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-emerald-500/20 shadow-lg" />
+                <span class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-stone-900 text-emerald-300 text-[9px] font-mono border border-emerald-500/40 shadow">${s.beingId}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <h2 class="font-serif text-2xl sm:text-3xl font-normal">${escapeHtml(s.name)}</h2>
+                      ${verifiedSvg('w-5 h-5')}
+                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${escapeHtml(s.handle)} &middot; <span class="font-medium text-emerald-600 dark:text-emerald-400">${escapeHtml(s.role)}</span> &middot; ${escapeHtml(s.location)}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleFollow('${s.id}')" class="px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+                      isFollowing
+                        ? 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200'
+                        : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                    }">
+                      ${isFollowing ? 'Following' : 'Follow'}
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm text-stone-600 dark:text-stone-300 mt-3 leading-relaxed">${escapeHtml(s.bio)}</p>
+                <div class="mt-3 p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-editorial-border dark:border-editorial-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <p class="font-serif italic text-sm text-stone-700 dark:text-stone-200">“${escapeHtml(s.mantra)}”</p>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-400 shrink-0">Life Mantra</span>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center gap-5 text-xs">
+                  <span><strong class="text-stone-900 dark:text-white">${formatNumber(s.followers)}</strong> followers</span>
+                  <span><strong class="text-stone-900 dark:text-white">${s.following}</strong> following</span>
+                  <span class="text-stone-500">Current: <strong class="text-stone-800 dark:text-stone-200">${escapeHtml(s.currentProject)}</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Tabs -->
+          <div class="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-editorial-border dark:border-editorial-darkBorder">
+            ${[
+              { id: 'posts', label: 'Thoughts & Posts' },
+              { id: 'vlogs', label: 'Daily Vlogs' },
+              { id: 'gallery', label: 'Photo Gallery' },
+              { id: 'milestones', label: 'Important Life Moments' }
+            ].map(t => `
+              <button onclick="switchProfileTab('${t.id}')" class="px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
+                activeProfileTab === t.id
+                  ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
+                  : 'border-transparent text-stone-500 hover:text-stone-800 dark:hover:text-stone-200'
+              }">${t.label}</button>
+            `).join('')}
+          </div>
+
+          <div class="mt-6">${tabBody}</div>
+        </div>
+      `;
+    }
+
+    // Vlog Interactive Video / Storyboard Player Modal
+    function openVlogModal(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const star = getStar(post.starId);
+      vlogPlaying = true;
+
+      const chapters = post.chapters || [
+        { time: '00:00', label: 'Morning Reflection & Setup' },
+        { time: '01:30', label: 'Behind the Scenes' },
+        { time: '02:45', label: 'Closing Thought' }
+      ];
+
+      document.getElementById('vlogModalContent').innerHTML = `
+        <div class="relative">
+          <button onclick="closeModal('vlogModal')" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/60 hover:bg-black text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+
+          <!-- Player Stage -->
+          <div class="relative aspect-video bg-black overflow-hidden">
+            ${post.mediaType === 'video'
+              ? `<video src="${post.media}" controls autoplay class="w-full h-full object-contain"></video>`
+              : `
+                <img id="vlogStoryboardImg" src="${post.media}" class="w-full h-full object-cover animate-ken-burns opacity-85" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
+                  <button onclick="toggleVlogPlay()" id="vlogPlayToggle" class="px-4 py-2 rounded-full bg-white text-stone-900 text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                    <span>Pause</span>
+                  </button>
+                  <div class="flex-1 h-1 bg-white/30 rounded-full overflow-hidden">
+                    <div class="h-full w-1/3 bg-sky-400 rounded-full"></div>
+                  </div>
+                  <span class="text-xs font-mono text-white/90">${escapeHtml(post.duration || '03:45')}</span>
+                </div>
+              `
+            }
+          </div>
+
+          <!-- Vlog Details & Chapters -->
+          <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <img src="${star.avatar}" class="w-9 h-9 rounded-full object-cover" />
+                <div>
+                  <p class="text-sm font-semibold">${escapeHtml(star.name)} <span class="text-[10px] font-mono text-emerald-400 ml-1">${star.beingId}</span></p>
+                  <p class="text-[11px] text-stone-400">${escapeHtml(post.location)} &middot; ${escapeHtml(post.views || 'New')}</p>
+                </div>
+              </div>
+              <h2 class="font-serif text-2xl">${escapeHtml(post.title)}</h2>
+              <p class="text-sm text-stone-300 leading-relaxed">${escapeHtml(post.content)}</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+              <p class="text-[10px] uppercase tracking-widest text-sky-400 font-semibold mb-3">Vlog Chapters</p>
+              <div class="space-y-2.5">
+                ${chapters.map(ch => `
+                  <div class="flex items-start gap-2.5 text-xs">
+                    <span class="font-mono text-sky-300 shrink-0">${escapeHtml(ch.time)}</span>
+                    <span class="text-stone-300">${escapeHtml(ch.label)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('vlogModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function toggleVlogPlay() {
+      vlogPlaying = !vlogPlaying;
+      const img = document.getElementById('vlogStoryboardImg');
+      const btn = document.getElementById('vlogPlayToggle');
+      if (img) img.classList.toggle('paused-animation', !vlogPlaying);
+      if (btn) btn.textContent = vlogPlaying ? 'Pause' : 'Play';
+    }
+
+    // Composer Modal
+    function openComposerModal(defaultType = 'thought') {
+      const user = getStar(state.activeUserId);
+      document.getElementById('composerAvatar').src = user.avatar;
+      document.getElementById('composerAuthorName').textContent = user.name;
+      document.getElementById('composerAuthorId').textContent = user.beingId;
+
+      const radio = document.querySelector(`input[name="postType"][value="${defaultType}"]`);
+      if (radio) radio.checked = true;
+      tempComposerMedia = '';
+      tempComposerMediaType = 'image';
+      document.getElementById('composerPreview').classList.add('hidden');
+      document.getElementById('composerPreview').innerHTML = '';
+      document.getElementById('composerForm').reset();
+      if (radio) radio.checked = true;
+      updateComposerFields();
+      document.getElementById('composerModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function updateComposerFields() {
+      const type = document.querySelector('input[name="postType"]:checked').value;
+      document.getElementById('composerTitleWrap').classList.toggle('hidden', type === 'thought' || type === 'image');
+      document.getElementById('composerMediaWrap').classList.toggle('hidden', type === 'thought');
+      document.getElementById('composerDurationWrap').classList.toggle('hidden', type !== 'vlog');
+    }
+
+    function handleComposerFilePreview(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
+      tempComposerMediaType = isVideo ? 'video' : 'image';
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        tempComposerMedia = ev.target.result;
+        const preview = document.getElementById('composerPreview');
+        preview.classList.remove('hidden');
+        preview.innerHTML = isVideo
+          ? `<video src="${tempComposerMedia}" controls class="w-full max-h-48 object-cover"></video>`
+          : `<img src="${tempComposerMedia}" class="w-full max-h-48 object-cover" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePublishPost(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="postType"]:checked').value;
+      const content = document.getElementById('composerContent').value.trim();
+      const title = document.getElementById('composerTitle').value.trim();
+      const mood = document.getElementById('composerMood').value.trim();
+      const location = document.getElementById('composerLocation').value.trim();
+      const mediaUrl = document.getElementById('composerMediaUrl').value.trim();
+      const duration = document.getElementById('composerDuration').value.trim();
+
+      const finalMedia = tempComposerMedia || mediaUrl || '';
+      const newPost = {
+        id: 'post_' + Date.now(),
+        starId: state.activeUserId,
+        type,
+        title,
+        content,
+        mood,
+        location: location || getStar(state.activeUserId).location,
+        timestamp: 'Just now',
+        likes: 1,
+        liked: true,
+        bookmarked: false,
+        media: finalMedia,
+        mediaType: tempComposerMediaType,
+        duration: duration || (type === 'vlog' ? '02:45' : ''),
+        views: type === 'vlog' ? '1 view' : '',
+        comments: []
+      };
+
+      state.posts.unshift(newPost);
+      saveState();
+      closeModal('composerModal');
+      setFeedFilter('all');
+      renderSidebarWidgets();
+      if (state.currentView === 'vlogs') renderVlogsGrid();
+      showToast('Your update is live on being.');
+    }
+
+    // Create Custom Star Photo ID Modal
+    function openCreateStarModal() {
+      document.getElementById('profileMenuDropdown').classList.add('hidden');
+      document.getElementById('createStarModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function handleStarPhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        tempNewStarPhoto = ev.target.result;
+        document.getElementById('newStarAvatarPreview').src = tempNewStarPhoto;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCreateStar(e) {
+      e.preventDefault();
+      const name = document.getElementById('newStarName').value.trim();
+      const role = document.getElementById('newStarRole').value;
+      const location = document.getElementById('newStarLocation').value.trim() || 'Worldwide';
+      const currentProject = document.getElementById('newStarProject').value.trim() || 'Independent Creative Work';
+      const bio = document.getElementById('newStarBio').value.trim() || 'Artist and storyteller on being.';
+      const mantra = document.getElementById('newStarMantra').value.trim() || 'Live intentionally.';
+
+      const randomId = String(Math.floor(1000 + Math.random() * 8999));
+      const newStar = {
+        id: 'star_' + Date.now(),
+        beingId: `BEING-ID #${randomId}`,
+        name,
+        handle: '@' + name.toLowerCase().replace(/[^a-z0-9]/g, ''),
+        role,
+        location,
+        verified: true,
+        avatar: tempNewStarPhoto,
+        cover: 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?auto=format&fit=crop&w=1400&q=80',
+        bio,
+        currentProject,
+        mantra,
+        followers: 1,
+        following: state.followedIds.length,
+        gallery: [tempNewStarPhoto],
+        milestones: [
+          { date: 'Dec 2026', title: 'Joined being. Official Registry', note: `Issued ${`BEING-ID #${randomId}`}` }
+        ]
+      };
+
+      state.stars.unshift(newStar);
+      state.activeUserId = newStar.id;
+      saveState();
+      closeModal('createStarModal');
+      renderHeaderUser();
+      renderStarStoriesBar();
+      renderSidebarWidgets();
+      if (state.currentView === 'stars') renderStarsDirectory();
+      showToast(`Issued ${newStar.beingId} for ${newStar.name}!`);
+      openProfileModal(newStar.id);
+    }
+
+    // Generic Modal Close
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'profileModal') activeProfileStarId = null;
+      const anyOpen = ['profileModal', 'vlogModal', 'composerModal', 'createStarModal']
+        .some(mid => !document.getElementById(mid).classList.contains('hidden'));
+      if (!anyOpen) document.body.classList.remove('overflow-hidden');
+    }
+
+    // ESC key closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['vlogModal', 'composerModal', 'createStarModal', 'profileModal'].forEach(closeModal);
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderHeaderUser();
+      renderStarStoriesBar();
+      renderSidebarWidgets();
+      renderFeed();
+    });
+  </script>
+</body>
+</html>
